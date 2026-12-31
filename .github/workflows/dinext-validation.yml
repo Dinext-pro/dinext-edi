@@ -1,0 +1,21 @@
+name: Dinext validation
+on:
+  push:
+    branches: [main, develop, 'release/**']
+    tags: ['v*', 'dinext/**']
+    paths: ['dinext_edi/**', 'pyproject.toml', '.github/dinext-ci.json']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dinext-validation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validation:
+    name: Validation
+    uses: Dinext-pro/dinext-common/.github/workflows/dinext-reusable.yml@c72cc320da457441258b0958be52007cf50a0ac5
+    with:
+      support_ref: c72cc320da457441258b0958be52007cf50a0ac5
+      mode: frappe-app
+      frontend_tests: false
