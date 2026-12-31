@@ -1,0 +1,4 @@
+Dinext EDI,ЭДО Dinext
+"Enter the service URL and two different document exchange box IDs.","Укажите адрес сервиса и два разных идентификатора ящиков ЭДО."
+"This document exchange connection needs the original file.","Для этого подключения ЭДО требуется оригинал файла."
+"Specify the signature formats accepted by this document exchange connection.","Укажите форматы подписи, принимаемые этим подключением ЭДО."
